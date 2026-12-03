@@ -1,98 +1,314 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sistema de Pago de Honorarios</title>
-  <link rel="stylesheet" href="css/styles.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#1f4e79">
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4e79'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+	<title>Sistema de Pago de Honorarios</title>
+	<link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
-  <!-- ===== LOGIN ===== -->
-  <main id="vista-login" class="login-contenedor">
-    <div class="tarjeta-login">
-      <h1 id="titulo-login">Pago de Honorarios</h1>
-      <div class="campo"><label for="correo">Correo</label><input id="correo" type="email" autocomplete="username" placeholder="usuario@empresa.mx"></div>
-      <div class="campo"><label for="password">Contraseña</label><input id="password" type="password" autocomplete="current-password" placeholder="usuario@empresa.mx"></div>
-      <p id="error-login" class="mensaje-error"></p>
-      <button id="btn-login" class="btn" type="button">Iniciar sesión</button>
-      <p class="ayuda" id="ayuda-demo">Demo (contraseña <b>Demo1234</b>): empleado@, jefe@, rh@, finanzas@, directivos@ + empresa.mx</p>
-    </div>
-  </main>
 
-  <!-- ===== APLICACIÓN ===== -->
-  <div id="vista-app" class="oculto">
-    <header class="encabezado" id="encabezado">
-      <h1 id="titulo-app">Sistema de Pago de Honorarios</h1>
-      <div class="usuario-info"><span id="info-usuario"></span><button id="btn-logout" class="btn btn-resaltar btn-chico" type="button">Salir</button></div>
-    </header>
-    <nav id="menu" class="menu"></nav>
-    <main id="contenido" class="contenido">
+	<!-- ===================== LOGIN ===================== -->
+	<section id="vista-login" class="login-contenedor">
+		<form id="form-login" class="tarjeta-login" data-cargando="Iniciando sesión…" novalidate>
+			<h1 id="titulo-login">Pago de Honorarios</h1>
 
-      <!-- RF-001 Contratación -->
-      <section id="panel-contratacion" class="panel oculto" data-roles="jefe,rh">
-        <h2>Contratación y monto confidencial</h2>
-        <div id="form-contratacion" class="formulario" data-roles="jefe">
-          <div class="campo"><label for="contr-empleado">Empleado</label><select id="contr-empleado"></select></div>
-          <div class="campo"><label for="contr-proyecto">Proyecto</label><input id="contr-proyecto" type="text"></div>
-          <div class="campo"><label for="contr-inicio">Inicio</label><input id="contr-inicio" type="date"></div>
-          <div class="campo"><label for="contr-fin">Fin</label><input id="contr-fin" type="date"></div>
-          <div class="campo"><label for="contr-justificacion">Justificación</label><textarea id="contr-justificacion" rows="2"></textarea></div>
-          <div class="campo"><label>&nbsp;</label><button id="btn-crear-contratacion" class="btn" type="button">Solicitar contratación</button></div>
-        </div>
-        <div class="tabla-contenedor"><table class="tabla" id="tabla-contratacion"><thead><tr><th>Empleado</th><th>Área</th><th>Proyecto</th><th>Periodo</th><th>Estado</th><th>Monto (MXN)</th></tr></thead><tbody id="cuerpo-contratacion"></tbody></table></div>
-      </section>
+			<div class="campo">
+				<label for="correo">Correo</label>
+				<input id="correo" name="correo" type="email" autocomplete="username" placeholder="usuario@empresa.mx">
+			</div>
 
-      <!-- RF-002 Trámite del empleado -->
-      <section id="panel-tramite" class="panel oculto" data-roles="empleado">
-        <h2>Mi trámite mensual</h2>
-        <div id="form-tramite" class="formulario">
-          <div class="campo"><label for="tram-periodo">Periodo</label><input id="tram-periodo" type="month"></div>
-          <div class="campo"><label for="tram-rfc">RFC</label><input id="tram-rfc" type="text" maxlength="13"></div>
-          <div class="campo"><label for="tram-metodo">Método de pago</label><select id="tram-metodo"><option value="SPEI">SPEI</option><option value="Cheque">Cheque</option></select></div>
-          <div class="campo"><label for="tram-clabe">CLABE (opcional si es cheque)</label><input id="tram-clabe" type="text" maxlength="18"></div>
-          <div class="campo"><label for="tram-domicilio">Fecha del comprobante de domicilio</label><input id="tram-domicilio" type="date"></div>
-          <div class="campo"><label for="tram-archivo">Documento (PDF/JPG/PNG, máx. 5 MB)</label><input id="tram-archivo" type="file" accept=".pdf,.jpg,.jpeg,.png"></div>
-          <div class="campo"><label>&nbsp;</label><button id="btn-enviar-tramite" class="btn" type="button">Enviar trámite</button></div>
-        </div>
-        <div class="tabla-contenedor"><table class="tabla" id="tabla-tramite"><thead><tr><th>Periodo</th><th>Estado</th><th>Motivo de rechazo</th><th>Importe neto</th><th>Folio</th></tr></thead><tbody id="cuerpo-tramite"></tbody></table></div>
-      </section>
+			<div class="campo">
+				<label for="password">Contraseña</label>
+				<input id="password" name="password" type="password" autocomplete="current-password">
+			</div>
 
-      <!-- RF-003 Aprobaciones -->
-      <section id="panel-aprobaciones" class="panel oculto" data-roles="jefe,finanzas">
-        <h2>Aprobaciones pendientes</h2>
-        <div class="tabla-contenedor"><table class="tabla" id="tabla-aprobaciones"><thead><tr><th>Empleado</th><th>Periodo</th><th>Estado</th><th>Cálculo fiscal</th><th>Acciones</th></tr></thead><tbody id="cuerpo-aprobaciones"></tbody></table></div>
-      </section>
+			<p id="error-login" class="mensaje-error" role="alert"></p>
+			<button id="btn-login" class="btn" type="submit">Iniciar sesión</button>
 
-      <!-- RF-004 Fiscal -->
-      <section id="panel-fiscal" class="panel oculto" data-roles="finanzas">
-        <h2>Tasas fiscales vigentes</h2>
-        <div id="form-fiscal" class="formulario">
-          <div class="campo"><label for="fis-isr">Retención ISR (%)</label><input id="fis-isr" type="number" step="0.01"></div>
-          <div class="campo"><label for="fis-iva">IVA (%)</label><input id="fis-iva" type="number" step="0.01"></div>
-          <div class="campo"><label for="fis-iva-ret">IVA retenido (%)</label><input id="fis-iva-ret" type="number" step="0.0001"></div>
-          <div class="campo"><label>&nbsp;</label><button id="btn-guardar-tasas" class="btn" type="button">Guardar tasas</button></div>
-        </div>
-      </section>
+			<p id="ayuda-demo" class="ayuda">
+				Demo (contraseña <b>Demo1234</b>): empleado@, jefe@, rh@, finanzas@, directivos@ + empresa.mx
+			</p>
+		</form>
+	</section>
 
-      <!-- RF-006 Pagos -->
-      <section id="panel-pagos" class="panel oculto" data-roles="finanzas">
-        <h2>Registro de pagos</h2>
-        <div class="tabla-contenedor"><table class="tabla" id="tabla-pagos"><thead><tr><th>Empleado</th><th>Periodo</th><th>Folio</th><th>Neto</th><th>Método</th><th>Acción</th></tr></thead><tbody id="cuerpo-pagos"></tbody></table></div>
-      </section>
+	<!-- ===================== APLICACIÓN ===================== -->
+	<div id="vista-app" class="oculto">
 
-      <!-- RF-007 Reportes y bitácora -->
-      <section id="panel-reportes" class="panel oculto" data-roles="jefe,rh,finanzas,directivos">
-        <h2>Panel y bitácora</h2>
-        <div id="resumen-reportes" class="resumen"></div>
-        <div class="tabla-contenedor"><table class="tabla" id="tabla-bitacora"><thead><tr><th>Fecha</th><th>Usuario</th><th>Acción</th><th>Previo</th><th>Nuevo</th></tr></thead><tbody id="cuerpo-bitacora"></tbody></table></div>
-      </section>
-    </main>
-  </div>
-  <div id="aviso" class="aviso oculto"></div>
+		<header id="encabezado" class="encabezado">
+			<h1 id="titulo-app">Sistema de Pago de Honorarios</h1>
 
-  <script src="js/db.js"></script>
-  <script src="js/seguridad.js"></script>
-  <script src="js/dominio.js"></script>
-  <script src="js/app.js"></script>
+			<div class="usuario-info">
+				<span id="info-usuario"></span>
+				<form id="form-logout">
+					<button id="btn-logout" class="btn btn-resaltar btn-chico" type="submit">Salir</button>
+				</form>
+			</div>
+		</header>
+
+		<nav id="menu" class="menu" aria-label="Secciones"></nav>
+
+		<main id="contenido" class="contenido">
+
+			<!-- RF-001: Contratación -->
+			<section id="panel-contratacion" class="panel oculto" data-roles="jefe,rh">
+				<h2>Contratación y monto confidencial</h2>
+
+				<form id="form-contratacion" class="formulario" data-roles="jefe" novalidate>
+					<div class="campo">
+						<label for="contr-empleado">Empleado</label>
+						<select id="contr-empleado" name="empleado"></select>
+					</div>
+
+					<div class="campo">
+						<label for="contr-proyecto">Proyecto</label>
+						<input id="contr-proyecto" name="proyecto" type="text">
+					</div>
+
+					<div class="campo">
+						<label for="contr-inicio">Inicio</label>
+						<input id="contr-inicio" name="inicio" type="date">
+					</div>
+
+					<div class="campo">
+						<label for="contr-fin">Fin</label>
+						<input id="contr-fin" name="fin" type="date">
+					</div>
+
+					<div class="campo">
+						<label for="contr-justificacion">Justificación</label>
+						<textarea id="contr-justificacion" name="justificacion" rows="2"></textarea>
+					</div>
+
+					<div class="campo campo-boton">
+						<button id="btn-crear-contratacion" class="btn" type="submit">Solicitar contratación</button>
+					</div>
+				</form>
+
+				<div class="tabla-contenedor">
+					<table id="tabla-contratacion" class="tabla">
+						<thead>
+							<tr>
+								<th>Empleado</th>
+								<th>Área</th>
+								<th>Proyecto</th>
+								<th>Periodo</th>
+								<th>Estado</th>
+								<th class="num">Monto mensual (MXN)</th>
+							</tr>
+						</thead>
+						<tbody id="cuerpo-contratacion"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- RF-002: Trámite del empleado -->
+			<section id="panel-tramite" class="panel oculto" data-roles="empleado">
+				<h2>Mi trámite mensual</h2>
+
+				<p id="aviso-tramite" class="aviso-panel oculto" role="status">
+					No tienes un contrato vigente este mes. Pide a tu jefe que registre tu contratación; podrás enviar el trámite cuando RR. HH. la valide.
+				</p>
+
+				<form id="form-tramite" class="formulario" novalidate>
+					<div class="campo">
+						<label for="tram-periodo">Periodo</label>
+						<input id="tram-periodo" name="periodo" type="month">
+					</div>
+
+					<div class="campo">
+						<label for="tram-rfc">RFC</label>
+						<input id="tram-rfc" name="rfc" type="text" maxlength="13">
+					</div>
+
+					<div class="campo">
+						<label for="tram-metodo">Método de pago</label>
+						<select id="tram-metodo" name="metodo">
+							<option value="SPEI">SPEI</option>
+							<option value="Cheque">Cheque</option>
+						</select>
+					</div>
+
+					<div class="campo">
+						<label for="tram-clabe">CLABE (opcional si es cheque)</label>
+						<input id="tram-clabe" name="clabe" type="text" inputmode="numeric" maxlength="18">
+					</div>
+
+					<div class="campo">
+						<label for="tram-domicilio">Fecha del comprobante de domicilio</label>
+						<input id="tram-domicilio" name="domicilio" type="date">
+					</div>
+
+					<div class="campo">
+						<label for="tram-archivo">Documento (PDF/JPG/PNG, máx. 5 MB)</label>
+						<input id="tram-archivo" name="archivo" type="file" accept=".pdf,.jpg,.jpeg,.png">
+					</div>
+
+					<div class="campo campo-boton">
+						<button id="btn-enviar-tramite" class="btn" type="submit">Enviar trámite</button>
+					</div>
+				</form>
+
+				<div class="tabla-contenedor">
+					<table id="tabla-tramite" class="tabla">
+						<thead>
+							<tr>
+								<th>Periodo</th>
+								<th>Estado</th>
+								<th>Avance</th>
+								<th>Motivo / acciones</th>
+								<th class="num">Importe neto</th>
+								<th>Folio</th>
+							</tr>
+						</thead>
+						<tbody id="cuerpo-tramite"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- RF-003: Aprobaciones -->
+			<section id="panel-aprobaciones" class="panel oculto" data-roles="jefe,finanzas">
+				<h2>Aprobaciones pendientes</h2>
+
+				<div class="tabla-contenedor">
+					<table id="tabla-aprobaciones" class="tabla">
+						<thead>
+							<tr>
+								<th>Empleado</th>
+								<th>Proyecto</th>
+								<th>Periodo</th>
+								<th>Datos del trámite</th>
+								<th>Estado</th>
+								<th class="num">Cálculo fiscal</th>
+								<th>Acciones</th>
+							</tr>
+						</thead>
+						<tbody id="cuerpo-aprobaciones"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- RF-004: Tasas fiscales -->
+			<section id="panel-fiscal" class="panel oculto" data-roles="finanzas">
+				<h2>Tasas fiscales vigentes</h2>
+
+				<form id="form-fiscal" class="formulario" novalidate>
+					<div class="campo">
+						<label for="fis-isr">Retención ISR (%)</label>
+						<input id="fis-isr" name="isr" type="number" min="0" max="100" step="0.01">
+					</div>
+
+					<div class="campo">
+						<label for="fis-iva">IVA (%)</label>
+						<input id="fis-iva" name="iva" type="number" min="0" max="100" step="0.01">
+					</div>
+
+					<div class="campo">
+						<label for="fis-iva-ret">IVA retenido (%)</label>
+						<input id="fis-iva-ret" name="ivaRetenido" type="number" min="0" max="100" step="0.0001">
+					</div>
+
+					<div class="campo campo-boton">
+						<button id="btn-guardar-tasas" class="btn" type="submit">Guardar tasas</button>
+					</div>
+				</form>
+			</section>
+
+			<!-- RF-006: Pagos -->
+			<section id="panel-pagos" class="panel oculto" data-roles="finanzas">
+				<h2>Registro de pagos</h2>
+
+				<div class="tabla-contenedor">
+					<table id="tabla-pagos" class="tabla">
+						<thead>
+							<tr>
+								<th>Empleado</th>
+								<th>Periodo</th>
+								<th>Folio</th>
+								<th class="num">Neto</th>
+								<th>Método</th>
+								<th>Cuenta</th>
+								<th>Acción</th>
+							</tr>
+						</thead>
+						<tbody id="cuerpo-pagos"></tbody>
+					</table>
+				</div>
+
+				<h3>Historial de pagos</h3>
+
+				<div class="tabla-contenedor">
+					<table id="tabla-historial" class="tabla">
+						<thead>
+							<tr>
+								<th>Fecha de pago</th>
+								<th>Empleado</th>
+								<th>Periodo</th>
+								<th>Folio</th>
+								<th class="num">Monto</th>
+								<th>Método</th>
+								<th>Referencia</th>
+							</tr>
+						</thead>
+						<tbody id="cuerpo-historial"></tbody>
+					</table>
+				</div>
+			</section>
+
+			<!-- RF-007: Reportes y bitácora -->
+			<section id="panel-reportes" class="panel oculto" data-roles="jefe,rh,finanzas,directivos">
+				<h2>Reportes y bitácora</h2>
+
+				<div id="resumen-reportes" class="resumen"></div>
+
+				<div class="tabla-contenedor">
+					<table id="tabla-bitacora" class="tabla">
+						<thead>
+							<tr>
+								<th>Fecha</th>
+								<th>Usuario</th>
+								<th>Acción</th>
+								<th>Detalle</th>
+								<th>Previo</th>
+								<th>Nuevo</th>
+							</tr>
+						</thead>
+						<tbody id="cuerpo-bitacora"></tbody>
+					</table>
+				</div>
+			</section>
+
+		</main>
+	</div>
+
+	<div id="aviso" class="aviso oculto" role="alert"></div>
+
+	<!-- Diálogo de confirmación (aprobar, rechazar, pagar) -->
+	<dialog id="dialogo" aria-labelledby="dialogo-titulo">
+		<form id="form-dialogo" method="dialog">
+			<h3 id="dialogo-titulo"></h3>
+			<p id="dialogo-mensaje"></p>
+
+			<div id="dialogo-campo-motivo" class="campo oculto">
+				<label for="dialogo-motivo">Motivo</label>
+				<textarea id="dialogo-motivo" name="motivo" rows="3"></textarea>
+			</div>
+
+			<div class="dialogo-botones">
+				<button id="dialogo-cancelar" class="btn btn-resaltar" type="submit" value="cancelar" formnovalidate>Cancelar</button>
+				<button id="dialogo-confirmar" class="btn" type="submit" value="confirmar">Confirmar</button>
+			</div>
+		</form>
+	</dialog>
+
+	<script src="js/db.js"></script>
+	<script src="js/seguridad.js"></script>
+	<script src="js/dominio.js"></script>
+	<script src="js/app.js"></script>
 </body>
+
 </html>
