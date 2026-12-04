@@ -353,12 +353,12 @@ function confirmar({ titulo, mensaje, pedirMotivo = false }) {
 
 // Estados: color + ícono + texto (no depende solo del color)
 const VISTA_ESTADO = {
-	[D.E.ENVIADA]: ['alerta', '⏳'],
+	[D.E.ENVIADA]: ['alerta', '...'],
 	[D.E.JEFE]: ['info', '➜'],
 	[D.E.FIN]: ['info', '➜'],
 	[D.E.PAGADA]: ['ok', '✔'],
 	[D.E.RECHAZADA]: ['error', '✖'],
-	[D.EC.PENDIENTE]: ['alerta', '⏳'],
+	[D.EC.PENDIENTE]: ['alerta', '...'],
 	[D.EC.VALIDADA]: ['ok', '✔']
 };
 
