@@ -66,6 +66,10 @@ const Seguridad = (() => {
 		const credencialesValidas = usuario && usuario.hash === await hash(password);
 
 		if (!credencialesValidas) {
+
+			if(!usuario)
+				throw new Error('Correo no encontrado');
+
 			bloqueo.n++;
 			const restantes = MAX_INTENTOS - bloqueo.n;
 
@@ -77,7 +81,7 @@ const Seguridad = (() => {
 			localStorage.setItem(claveBloqueo, JSON.stringify(bloqueo));
 			throw new Error(restantes <= 0
 				? 'Demasiados intentos. Cuenta bloqueada por 1 minuto.'
-				: `Credenciales incorrectas. Intentos restantes: ${restantes}`);
+				: `Contraseña incorrecta. Intentos restantes: ${restantes}`);
 		}
 
 		localStorage.removeItem(claveBloqueo);

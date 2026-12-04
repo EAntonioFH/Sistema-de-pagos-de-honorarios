@@ -522,6 +522,8 @@ const manejadores = {
 			entrar();
 		} catch (error) {
 			$('error-login').textContent = error.message;
+
+			marcarError($('form-login') ,(error.message.includes("Correo")? 'correo' : 'password'), '');
 		}
 	},
 
