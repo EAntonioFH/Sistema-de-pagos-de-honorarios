@@ -19,12 +19,12 @@
 
 			<div class="campo">
 				<label for="correo">Correo</label>
-				<input id="correo" name="correo" type="email" autocomplete="username" placeholder="usuario@empresa.mx">
+				<input id="correo" name="correo" type="email" autocomplete="username" placeholder="ej. usuario@empresa.mx">
 			</div>
 
 			<div class="campo">
 				<label for="password">Contraseña</label>
-				<input id="password" name="password" type="password" autocomplete="current-password">
+				<input id="password" name="password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña">
 			</div>
 
 			<p id="error-login" class="mensaje-error" role="alert"></p>
@@ -125,13 +125,13 @@
 					<div class="campo">
 						<label for="tram-metodo">Método de pago</label>
 						<select id="tram-metodo" name="metodo">
-							<option value="SPEI">SPEI</option>
+							<option value="SPEI">Transferencia electrónica</option>
 							<option value="Cheque">Cheque</option>
 						</select>
 					</div>
 
-					<div class="campo">
-						<label for="tram-clabe">CLABE (opcional si es cheque)</label>
+					<div id="campo-clabe" class="campo oculto">
+						<label for="tram-clabe">CLABE</label>
 						<input id="tram-clabe" name="clabe" type="text" inputmode="numeric" maxlength="18">
 					</div>
 
@@ -305,7 +305,9 @@
 	<script src="js/db.js"></script>
 	<script src="js/seguridad.js"></script>
 	<script src="js/dominio.js"></script>
-	<script src="js/app.js"></script>
+	<script src="js/seed.js"></script>
+	<script src="js/servicios.js"></script>
+	<script src="js/ui.js"></script>
 </body>
 
 </html>
