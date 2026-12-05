@@ -278,17 +278,20 @@ h3 {
 	}
 }
 
-
-/* =====================================================================
- * Mejoras de accesibilidad, estados y responsive
- * ===================================================================== */
-
 /* Foco visible, botones desactivados y pulsados */
 .btn:focus-visible,
 .menu-btn:focus-visible,
 a:focus-visible {
 	outline: 3px solid var(--color-principal);
 	outline-offset: 2px;
+}
+
+.ayuda-simbolo{
+	color: var(--color-resaltar);
+	background-color: var(--color-principal);
+	margin-left: 1rem;
+	padding: 0 3% 0;
+	border-radius: 50%;
 }
 
 .encabezado .btn:focus-visible {
