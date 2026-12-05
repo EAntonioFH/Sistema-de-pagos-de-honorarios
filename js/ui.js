@@ -489,19 +489,16 @@ function entrar() {
 	armarMenu();
 }
 
-// CLABE solo aplica cuando el método de pago es SPEI
+// La CLABE solo aplica con transferencia (SPEI); con cheque se oculta y se limpia
 function sincronizarClabe() {
 	const esCheque = $('tram-metodo').value === 'Cheque';
 
+	$('campo-clabe').classList.toggle('oculto', esCheque);
+	$('tram-clabe').disabled = esCheque;
+
 	if (esCheque) {
 		$('tram-clabe').value = '';
-		$('campo-clabe').classList.remove('oculto');
-	  }
-	  else
-	  {
-		$('tram-clabe').disabled = esCheque;
-		$('campo-clabe').classList.add('oculto');
-	  }
+	}
 }
 
 
@@ -729,6 +726,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 	$('tram-domicilio').max = D.hoyISO();
 	$('contr-inicio').addEventListener('change', () => { $('contr-fin').min = $('contr-inicio').value; });
 	$('tram-metodo').addEventListener('change', sincronizarClabe);
+	sincronizarClabe();   // estado inicial: con SPEI la CLABE debe verse
 
 	// Si ya hay sesión abierta, entra directo
 	if (S.usuario()) {
