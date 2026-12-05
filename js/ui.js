@@ -493,12 +493,15 @@ function entrar() {
 function sincronizarClabe() {
 	const esCheque = $('tram-metodo').value === 'Cheque';
 
-	$('campo-clabe').classList.toggle('oculto', esCheque);
-	$('tram-clabe').disabled = esCheque;
-
-	if (esCheque) {
+	if (!esCheque) {
 		$('tram-clabe').value = '';
-	}
+		$('campo-clabe').classList.remove('oculto');
+	  }
+	  else
+	  {
+		$('tram-clabe').disabled = esCheque;
+		$('campo-clabe').classList.add('oculto');
+	  }
 }
 
 
