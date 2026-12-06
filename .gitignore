@@ -1,0 +1,16 @@
+node_modules/
+
+*.log
+npm-debug.log*
+
+coverage/
+.nyc_output/
+
+.env
+.env.local
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
